@@ -13,6 +13,8 @@ else:
     print(f"Error: File not found at {FILE}")
     exit(1)
 
+
+
 transcriber = aai.Transcriber()
 
 # Step 1: Upload separately to get a hosted URL
@@ -23,6 +25,7 @@ try:
 except Exception as e:
     print(f"Upload failed: {e}")
     exit(1)
+    #
 
 # Step 2: Transcribe from the URL (no re-upload needed)
 config = aai.TranscriptionConfig(speech_model=aai.SpeechModel.best, speaker_labels=True)
